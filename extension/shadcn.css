@@ -1,0 +1,280 @@
+/* shadcn/ui · base-luma · https://ui.shadcn.com/create?preset=b1VlIttI
+   Native HTML adaptation. See assets/NOTICES.txt for licenses. */
+
+:root {
+  color-scheme: light dark;
+  font:
+    14px/20px system-ui,
+    sans-serif;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+body {
+  margin: 0;
+  color: var(--foreground);
+  background: var(--background);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  pointer-events: none;
+}
+button,
+select,
+input {
+  flex-shrink: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms,
+    box-shadow 150ms,
+    transform 100ms;
+}
+:is(button, select, input):focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 30%, transparent);
+}
+:disabled:not(fieldset) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-slot='card'] {
+  overflow: hidden;
+  border-radius: calc(var(--radius) * 3.2);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--foreground) 5%, transparent),
+    0 4px 6px -1px #0000001a,
+    0 2px 4px -2px #0000001a;
+}
+[data-slot='badge'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  height: 20px;
+  border-radius: 24px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+[data-slot='badge'].active,
+button {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 32px;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+button:enabled:hover {
+  background: color-mix(in oklch, var(--primary) 80%, transparent);
+}
+button:enabled:active {
+  transform: translateY(1px);
+}
+button[data-variant='outline'] {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--foreground);
+}
+button[data-variant='outline']:enabled:hover {
+  background: var(--muted);
+}
+button.danger {
+  color: var(--destructive);
+  background: color-mix(in oklch, var(--destructive) 10%, transparent);
+}
+button.danger:enabled:hover {
+  background: color-mix(in oklch, var(--destructive) 20%, transparent);
+}
+
+[role='switch'] {
+  appearance: none;
+  width: 44px;
+  height: 20px;
+  border-width: 2px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--input) 90%, transparent);
+}
+[role='switch']::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 16px;
+  border-radius: inherit;
+  background: var(--background);
+  box-shadow: 0 1px 3px #0002;
+  transition: transform 150ms;
+}
+[role='switch']:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+[role='switch']:checked::before {
+  transform: translateX(16px);
+}
+
+[data-slot='native-select'] {
+  position: relative;
+  flex-shrink: 0;
+}
+select {
+  appearance: none;
+  font-weight: 400;
+  background: color-mix(in oklch, var(--input) 50%, transparent);
+  color: var(--foreground);
+  padding: 4px 32px 4px 12px;
+  height: 36px;
+  border-radius: 24px;
+}
+option {
+  color: CanvasText;
+  background: Canvas;
+}
+[data-slot='native-select'] svg {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+}
+
+dialog {
+  border: 0;
+  border-radius: 32px;
+  width: min(320px, calc(100% - 32px));
+  padding: 24px;
+  text-align: center;
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow:
+    0 20px 25px -5px #0002,
+    0 8px 10px -6px #0002;
+}
+dialog::backdrop {
+  background: #0000004d;
+  backdrop-filter: blur(8px);
+}
+dialog h2 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.4px;
+}
+dialog p {
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+[data-slot='alert-dialog-footer'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-slot='card'] {
+    box-shadow:
+      0 0 0 1px #ffffff1a,
+      0 4px 6px -1px #0002;
+  }
+  [role='switch']::before {
+    background: var(--foreground);
+  }
+  [role='switch']:checked::before {
+    background: var(--primary-foreground);
+  }
+  button.danger {
+    background: color-mix(in oklch, var(--destructive) 20%, transparent);
+  }
+  button.danger:enabled:hover {
+    background: color-mix(in oklch, var(--destructive) 30%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+  }
+  [role='switch'] {
+    appearance: auto;
+  }
+  [role='switch']::before {
+    display: none;
+  }
+}

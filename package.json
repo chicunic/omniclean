@@ -1,0 +1,22 @@
+{
+  "name": "omniclean",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write . && eslint . --fix --max-warnings 0",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2"
+  }
+}
