@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 280" width="440" height="280">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#052e30"/>
+      <stop offset=".54" stop-color="#086157"/>
+      <stop offset="1" stop-color="#0a8970"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#a8ffa2"/>
+      <stop offset=".5" stop-color="#8bfad3" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#baff9a"/>
+    </linearGradient>
+    <path id="orbit" d="M-65 285C35 102 144 282 302 157S370 -50 493 -46" />
+    <g id="lines">
+      <use href="#orbit"/>
+      <use href="#orbit" y="10"/>
+      <use href="#orbit" y="20"/>
+      <use href="#orbit" y="30"/>
+      <use href="#orbit" y="40"/>
+      <use href="#orbit" y="50"/>
+    </g>
+    <path id="shine" d="M0 -32C5 -8 8 -5 32 0C8 5 5 8 0 32C-5 8 -8 5 -32 0C-8 -5 -5 -8 0 -32Z"/>
+  </defs>
+  <rect width="440" height="280" fill="url(#sky)"/>
+  <g fill="none" stroke="url(#sweep)" stroke-width="1.15" opacity=".62">
+    <use href="#lines" y="10"/>
+    <use href="#lines" y="70"/>
+    <use href="#lines" y="130"/>
+    <g transform="rotate(180 220 140)">
+      <use href="#lines" y="22"/>
+      <use href="#lines" y="82"/>
+      <use href="#lines" y="142"/>
+    </g>
+  </g>
+  <g fill="#edfff7">
+    <use href="#shine" transform="translate(105 158) scale(.27)"/>
+    <use href="#shine" transform="translate(327 113) scale(.32)"/>
+  </g>
+  <g transform="translate(120 37) scale(3.1)">
+    <path d="M35 16a17 17 0 1 0 10 16m-4 10 11 11" fill="none" stroke="#edfff7" stroke-width="6.5" stroke-linecap="round"/>
+    <use href="#shine" transform="translate(49 18) scale(.36)" fill="#baf890"/>
+  </g>
+</svg>

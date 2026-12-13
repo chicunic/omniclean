@@ -46,6 +46,8 @@ OmniClean leaves Gmail, Google Maps, Drive, YouTube, other search engines, Googl
 
 ## Privacy and permissions
 
+Read the [OmniClean Privacy Policy](PRIVACY.md) for details about history access, local storage, and Chrome sync.
+
 All matching happens on your device. OmniClean makes no network requests of its own, stores no URLs or search terms on disk, and leaves your Google Account settings unchanged.
 
 | Chrome permission | How OmniClean uses it                                                                                                     |
@@ -83,10 +85,12 @@ Separate browser tests used simulated pages in an isolated Chrome for Testing 15
 
 ## References
 
+- [Chrome Web Store listing, screenshots, and submission checklist](store/description.md)
+
 - [Chrome History API](https://developer.chrome.com/docs/extensions/reference/api/history) and [Alarms API](https://developer.chrome.com/docs/extensions/reference/api/alarms)
 - [Check or delete your Chrome browsing history](https://support.google.com/chrome/answer/95589?hl=en)
 - [How Chrome generates address bar suggestions](https://support.google.com/chrome/answer/13730681?hl=en)
 
 ## License
 
-[MIT](LICENSE) · [Third-party notices for shadcn/ui and Lucide](extension/assets/NOTICES.txt)
+[MIT](LICENSE) · [Third-party notices for shadcn/ui, Lucide, and Chromium](extension/assets/NOTICES.txt)
