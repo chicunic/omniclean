@@ -4,7 +4,21 @@
   "description": "Remove Google searches from Chrome history instantly, on a schedule, or on demand. Keep the pages you visit.",
   "version": "1.0.0",
   "minimum_chrome_version": "120",
-  "permissions": ["history", "alarms", "storage"],
+  "permissions": [
+    "history",
+    "alarms",
+    "storage",
+    "scripting",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "optional_permissions": ["privacy"],
+  "optional_host_permissions": [
+    "https://www.google.com/*",
+    "https://www.google.co.jp/*",
+    "https://www.google.co.kr/*",
+    "https://clients1.google.com/*",
+    "https://suggestqueries.google.com/*"
+  ],
   "background": { "service_worker": "background.js", "type": "module" },
   "action": { "default_popup": "popup.html", "default_title": "OmniClean" },
   "icons": {

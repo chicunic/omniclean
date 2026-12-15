@@ -26,71 +26,134 @@
       <span id="status" data-slot="badge" role="status">Loading…</span>
     </header>
     <main>
-      <section data-slot="card" aria-label="Search URLs deleted on this device">
-        <div class="counts">
-          <div>Deleted today<strong id="today">–</strong></div>
-          <div>Total deleted<strong id="total">–</strong></div>
-        </div>
-        <footer>
+      <div role="tablist" aria-label="OmniClean">
+        <button id="overview-tab" role="tab" aria-controls="overview" aria-selected="true">
           <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M12 7v5l4 2" />
+            <rect x="3" y="3" width="7" height="7" rx="2" />
+            <rect x="14" y="3" width="7" height="7" rx="2" />
+            <rect x="3" y="14" width="7" height="7" rx="2" />
+            <rect x="14" y="14" width="7" height="7" rx="2" />
           </svg>
-          <span id="last">No searches deleted yet</span>
-        </footer>
-      </section>
-      <fieldset disabled>
-        <legend>Automatic cleanup settings</legend>
-        <label>
+          Overview
+        </button>
+        <button
+          id="settings-tab"
+          role="tab"
+          aria-controls="settings"
+          aria-selected="false"
+          tabindex="-1"
+        >
           <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path
-              d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
-            />
-            <path d="m9 12 2 2 4-4" />
+            <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+            <circle cx="9" cy="7" r="2" />
+            <circle cx="15" cy="17" r="2" />
           </svg>
-          <span>Automatic cleanup<small>Google searches only</small></span>
-          <input type="checkbox" role="switch" id="enabled" />
-        </label>
-        <label>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path
-              d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"
-            />
-          </svg>
-          <span>Instant cleanup<small>Delete each search right away</small></span>
-          <input type="checkbox" role="switch" id="realtime" />
-        </label>
-        <label>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <line x1="10" x2="14" y1="2" y2="2" />
-            <line x1="12" x2="15" y1="14" y2="11" />
-            <circle cx="12" cy="14" r="8" />
-          </svg>
-          <span>Scan interval<small>Includes synced history</small></span>
-          <span data-slot="native-select">
-            <select id="minutes" aria-label="Scan interval"></select>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </span>
-        </label>
-      </fieldset>
+          Settings
+        </button>
+      </div>
       <p id="warning" role="alert" hidden>
         Some searches couldn’t be deleted. Check OmniClean’s history permission in Chrome and try
         again.
       </p>
-      <button id="scan" disabled>
-        <svg aria-hidden="true" viewBox="0 0 24 24">
-          <path d="M10 11v6" />
-          <path d="M14 11v6" />
-          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-          <path d="M3 6h18" />
-          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-        </svg>
-        Clear past searches
-      </button>
-      <p id="message" role="status">Review the count before you confirm.</p>
+      <div id="overview" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+        <section data-slot="card" aria-label="Search URLs deleted on this device">
+          <div class="counts">
+            <div>Deleted today<strong id="today">–</strong></div>
+            <div>Total deleted<strong id="total">–</strong></div>
+          </div>
+          <footer>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l4 2" />
+            </svg>
+            <span id="last">No searches deleted yet</span>
+          </footer>
+        </section>
+        <dl>
+          <div>
+            <dt>Cleanup mode</dt>
+            <dd id="mode">–</dd>
+          </div>
+          <div>
+            <dt>Scan interval</dt>
+            <dd id="interval">–</dd>
+          </div>
+          <div>
+            <dt>Online suggestions</dt>
+            <dd id="predictions">–</dd>
+          </div>
+        </dl>
+      </div>
+      <div id="settings" role="tabpanel" aria-labelledby="settings-tab" hidden>
+        <fieldset disabled>
+          <legend>Cleanup and search settings</legend>
+          <label>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+              />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Automatic cleanup<small>Google searches only</small></span>
+            <input type="checkbox" role="switch" id="enabled" />
+          </label>
+          <label>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"
+              />
+            </svg>
+            <span>Instant cleanup<small>Delete each search right away</small></span>
+            <input type="checkbox" role="switch" id="realtime" />
+          </label>
+          <label>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <line x1="10" x2="14" y1="2" y2="2" />
+              <line x1="12" x2="15" y1="14" y2="11" />
+              <circle cx="12" cy="14" r="8" />
+            </svg>
+            <span>Scan interval<small>Includes synced history</small></span>
+            <span data-slot="native-select">
+              <select id="minutes" aria-label="Scan interval"></select>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </label>
+          <label>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="m3 3 18 18M10.6 5.1A11 11 0 0 1 22 12a16 16 0 0 1-2.8 4.2M6.6 6.6A16 16 0 0 0 2 12a11 11 0 0 0 15.4 5.4M10 10a3 3 0 0 0 4 4"
+              />
+            </svg>
+            <span>Hide search suggestions<small>Online predictions and Google Search</small></span>
+            <input type="checkbox" role="switch" id="suggestions" />
+          </label>
+        </fieldset>
+        <button id="scan" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+            <path d="M3 6h18" />
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+          Clear past searches
+        </button>
+        <p id="message" role="status">Review the count before you confirm.</p>
+        <a
+          id="google-history"
+          href="https://myactivity.google.com/product/search"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Manage Google Search history
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
     </main>
     <dialog role="alertdialog" aria-labelledby="title" aria-describedby="details">
       <h2 id="title"></h2>

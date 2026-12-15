@@ -25,6 +25,7 @@ test('worker handles synced visits, alarm settings, pause, preview and concurren
     return row;
   };
   const browser = {
+    permissions: { onRemoved: event() },
     storage: {
       local: {
         async get(key) {

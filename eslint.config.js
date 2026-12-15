@@ -15,7 +15,7 @@ export default defineConfig([
     languageOptions: { globals: { ...globals.serviceworker, chrome: 'readonly' } },
   },
   {
-    files: ['extension/popup.js'],
+    files: ['extension/popup.js', 'extension/google.js', 'extension/suggestions.js'],
     languageOptions: { globals: { ...globals.browser, chrome: 'readonly' } },
   },
   {

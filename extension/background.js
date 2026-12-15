@@ -1,5 +1,6 @@
 import { candidates, createCleaner, defaults, intervals, localDay } from './cleaner.js';
 import { isGoogleSearch } from './rules.js';
+import { setSuggestionsHidden } from './suggestions.js';
 
 const alarmName = 'clean-google-searches';
 const storage = chrome.storage.local;
@@ -64,6 +65,31 @@ async function configure(change) {
   });
 }
 
+async function hideSuggestions(enabled) {
+  if (typeof enabled !== 'boolean') throw new Error('Invalid suggestion setting');
+  await setSuggestionsHidden(chrome, enabled);
+  const next = { ...settings, hideSuggestions: enabled };
+  try {
+    await storage.set({ settings: next });
+    settings = next;
+  } catch (error) {
+    await setSuggestionsHidden(chrome, settings.hideSuggestions);
+    throw error;
+  }
+  return settings;
+}
+
+function restoreSuggestions() {
+  return serialize(async () => {
+    if (!settings.hideSuggestions) return;
+    try {
+      await setSuggestionsHidden(chrome, true);
+    } catch {
+      await hideSuggestions(false);
+    }
+  });
+}
+
 async function autoSweep() {
   await ready;
   if (scanning || !settings.enabled) return;
@@ -102,8 +128,18 @@ chrome.history.onVisited.addListener(item => {
 chrome.alarms.onAlarm.addListener(alarm => {
   if (alarm.name === alarmName) autoSweep().catch(reportFailure);
 });
-chrome.runtime.onStartup.addListener(() => autoSweep().catch(reportFailure));
-chrome.runtime.onInstalled.addListener(() => autoSweep().catch(reportFailure));
+function startup() {
+  autoSweep().catch(reportFailure);
+  restoreSuggestions().catch(reportSuggestionFailure);
+}
+
+function reportSuggestionFailure() {
+  console.warn('OmniClean could not restore search suggestion settings.');
+}
+
+chrome.runtime.onStartup.addListener(startup);
+chrome.runtime.onInstalled.addListener(startup);
+chrome.permissions.onRemoved.addListener(() => restoreSuggestions().catch(reportSuggestionFailure));
 ready.catch(reportFailure);
 
 async function handle(message) {
@@ -111,6 +147,8 @@ async function handle(message) {
   switch (message.type) {
     case 'state':
       return { settings, manual };
+    case 'suggestions':
+      return serialize(() => hideSuggestions(message.hidden));
     case 'configure': {
       const { enabled, realtime, minutes } = message;
       return configure({ enabled, realtime, minutes });

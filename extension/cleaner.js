@@ -1,7 +1,13 @@
 import { isGoogleSearch } from './rules.js';
 
 export const intervals = [1, 5, 15, 30, 60];
-export const defaults = { enabled: false, realtime: true, minutes: 1, since: 0 };
+export const defaults = {
+  enabled: false,
+  realtime: true,
+  minutes: 1,
+  since: 0,
+  hideSuggestions: false,
+};
 
 export function localDay(date = new Date()) {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-');

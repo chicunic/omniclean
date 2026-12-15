@@ -39,13 +39,65 @@ h1 {
   opacity: 1;
 }
 
+[role='tablist'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  background: var(--muted);
+  border-radius: 32px;
+  margin-bottom: 12px;
+}
+button[role='tab'] {
+  height: 31px;
+  color: var(--muted-foreground);
+  background: transparent;
+  font-size: 13px;
+}
+button[role='tab']:enabled:hover {
+  background: transparent;
+  color: var(--foreground);
+}
+[role='tablist'] button[aria-selected='true'],
+[role='tablist'] button[aria-selected='true']:hover {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1px 3px #0002;
+}
+[role='tab']:focus-visible,
+[role='tabpanel']:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+#overview {
+  border-radius: 22px;
+}
+dl {
+  margin: 12px 4px 0;
+  font-size: 13px;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+dl > div + div {
+  border-top: 1px solid var(--border);
+}
+dt {
+  color: var(--muted-foreground);
+}
+dd {
+  margin: 0;
+  font-weight: 500;
+}
+
 [data-slot='card'] {
   border-radius: 22px;
 }
 .counts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  padding: 12px 18px 10px;
+  padding: 16px 18px 14px;
   color: var(--muted-foreground);
   font-size: 13px;
 }
@@ -77,7 +129,7 @@ footer svg {
 }
 
 fieldset {
-  margin: 8px 0;
+  margin: 0 0 8px;
   padding: 0 4px;
   border: none;
 }
@@ -125,6 +177,25 @@ small {
   text-align: center;
   color: var(--muted-foreground);
   margin-top: 6px;
+}
+#google-history {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  margin: 8px auto 0;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+#google-history:is(:hover, :focus-visible) {
+  background: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 #warning {
   color: var(--destructive);

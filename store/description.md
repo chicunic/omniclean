@@ -26,7 +26,11 @@ Choose when to clean up
 - Review the number of matching search URLs before clearing past searches.
 - See how many URLs OmniClean removed today and in total.
 
-Automatic cleanup is off by default. Open OmniClean from the Chrome toolbar, choose your settings, and confirm to turn it on. You can pause it at any time.
+Automatic cleanup is off by default. Open OmniClean from the Chrome toolbar to see your cleanup statistics on Overview. Switch to Settings to enable automatic cleanup, change preferences or clear past searches.
+
+Hide search suggestions
+
+An optional switch turns off online address bar predictions for your default search engine and hides the Google Search dropdown on www.google.com, www.google.co.jp and www.google.co.kr. This includes ordinary completions. It works independently of history cleanup and only affects the desktop profile where you turn it on.
 
 What happens to your history
 
@@ -42,15 +46,19 @@ Open source under the MIT License. No OmniClean account required.
 
 ### Single purpose
 
-Remove Google search result URLs from Chrome browsing history while preserving unrelated visits.
+Keep past searches from resurfacing by removing Google search result URLs from Chrome history and optionally hiding search suggestions on desktop.
 
 ### Permission justifications
 
-| Permission | Justification                                                                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `history`  | Read visited URLs and visit details locally to identify Google search results, preview the number of matches, delete matching URLs, and verify that Chrome removed them.       |
-| `alarms`   | Schedule recurring history scans at the interval the user selects to catch searches missed by instant cleanup or synced from other devices.                                    |
-| `storage`  | Save preferences, activation time, cleanup counts, the last cleanup time, and error status in local extension storage. No search terms or URLs are persisted by the extension. |
+| Permission                            | Justification                                                                                                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `history`                             | Read visited URLs and visit details locally to identify Google search results, preview the number of matches, delete matching URLs, and verify that Chrome removed them.       |
+| `alarms`                              | Schedule recurring history scans at the interval the user selects to catch searches missed by instant cleanup or synced from other devices.                                    |
+| `storage`                             | Save preferences, activation time, cleanup counts, the last cleanup time, and error status in local extension storage. No search terms or URLs are persisted by the extension. |
+| `privacy` (optional)                  | Disable online address bar predictions while the user opts in, then release the setting.                                                                                       |
+| `scripting`                           | Apply and remove the dropdown style on supported Google search pages, including open tabs.                                                                                     |
+| `declarativeNetRequestWithHostAccess` | Block autocomplete requests to `/complete/search` from supported Google sites while suggestion hiding is enabled.                                                              |
+| Optional site access                  | Apply the style on www.google.com, www.google.co.jp and www.google.co.kr and block autocomplete requests to those sites, clients1.google.com and suggestqueries.google.com.    |
 
 ### Remote code
 
@@ -65,10 +73,11 @@ OmniClean processes web history locally, including URLs that may contain search 
 Use a fresh Chrome profile with history sync off. No login is required. Use only test data because deletions are permanent.
 
 1. With automatic cleanup off, visit `https://www.google.com/search?q=omniclean+test+one` and a regular page such as `https://example.com/`. Close both tabs.
-2. Open OmniClean and click **Clear past searches**. Cancel the preview. Check that both entries remain in Chrome history.
+2. Open OmniClean, switch from **Overview** to **Settings** and click **Clear past searches**. Cancel the preview. Check that both entries remain in Chrome history.
 3. Repeat the scan and confirm deletion. Verify that the search results URL is gone and the regular page remains.
 4. Enable **Automatic cleanup** and **Instant cleanup**. Run a new Google search, close the results tab, and check Chrome history and the popup count.
 5. Turn off **Instant cleanup** while leaving automatic cleanup on. Set **Scan interval** to **1 minute**. Run another search and wait for the scheduled scan.
+6. Turn off **Automatic cleanup** and enable **Hide search suggestions**. Approve the prompt. Check Chrome’s online prediction setting and the dropdown on www.google.com, then switch suggestion hiding off and verify that both return to their previous behavior.
 
 ## Submission checklist
 

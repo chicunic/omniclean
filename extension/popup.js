@@ -1,10 +1,13 @@
 import { intervals, localDay } from './cleaner.js';
+import { suggestionPermissions } from './suggestions.js';
 
 const $ = selector => document.querySelector(selector);
+const tabs = [...document.querySelectorAll('[role="tab"]')];
 const fields = $('fieldset');
 const enabled = $('#enabled');
 const realtime = $('#realtime');
 const minutes = $('#minutes');
+const suggestions = $('#suggestions');
 const scan = $('#scan');
 const dialog = $('dialog');
 const message = $('#message');
@@ -24,6 +27,31 @@ let pending;
 
 for (const n of intervals) minutes.add(new Option(n === 1 ? '1 minute' : n + ' minutes', n));
 
+function selectTab(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+  selected.focus();
+}
+
+tabs.forEach((tab, index) => {
+  tab.onclick = () => selectTab(tab);
+  tab.onkeydown = event => {
+    const targets = {
+      ArrowLeft: tabs.at(index - 1),
+      ArrowRight: tabs[(index + 1) % tabs.length],
+      Home: tabs[0],
+      End: tabs.at(-1),
+    };
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    selectTab(targets[event.key]);
+  };
+});
+
 function searchCount(n) {
   return number.format(n) + (n === 1 ? ' search URL' : ' search URLs');
 }
@@ -38,12 +66,17 @@ function render() {
   enabled.checked = settings.enabled;
   realtime.checked = settings.realtime;
   minutes.value = settings.minutes;
-  $('#status').textContent = !settings.enabled
+  suggestions.checked = settings.hideSuggestions;
+  $('#mode').textContent = !settings.enabled
     ? 'Off'
     : settings.realtime
-      ? 'Active'
+      ? 'Instant + scheduled'
       : 'Scheduled only';
-  $('#status').classList.toggle('active', settings.enabled);
+  $('#interval').textContent = settings.enabled ? minutes.selectedOptions[0].text : 'Paused';
+  $('#predictions').textContent = settings.hideSuggestions ? 'Hidden' : 'Chrome default';
+  const active = settings.enabled || settings.hideSuggestions;
+  $('#status').textContent = active ? 'Active' : 'Off';
+  $('#status').classList.toggle('active', active);
 }
 
 async function statistics() {
@@ -63,6 +96,11 @@ async function run(task) {
   } catch {
     message.textContent = 'Something went wrong. Reopen OmniClean and try again.';
     if (settings) render();
+    else {
+      $('#status').textContent = 'Unavailable';
+      $('#warning').textContent = message.textContent;
+      $('#warning').hidden = false;
+    }
   } finally {
     fields.disabled = scan.disabled = !settings;
   }
@@ -83,7 +121,39 @@ $('#confirm').onclick = () => {
   run(pending);
 };
 
-fields.onchange = () => {
+function toggleSuggestions() {
+  const hidden = suggestions.checked;
+  render();
+  async function save() {
+    if (
+      hidden &&
+      !(await chrome.permissions.request(suggestionPermissions(chrome.runtime.getManifest())))
+    ) {
+      message.textContent = 'Permission declined. Suggestions are unchanged.';
+      return;
+    }
+    try {
+      settings = await request('suggestions', { hidden });
+      message.textContent = hidden
+        ? 'Online suggestions hidden. Local matches may still appear.'
+        : 'Chrome now uses your previous suggestion settings.';
+    } catch {
+      message.textContent =
+        'Couldn’t change suggestions. Check site access and Chrome privacy settings.';
+    }
+    render();
+  }
+  if (!hidden) return run(save);
+  ask(
+    'Hide search suggestions?',
+    'Turn off online predictions for any default search engine in this Chrome profile and hide Google Search dropdowns on .com, .co.jp and .co.kr. This also hides ordinary completions. Local matches may still appear.',
+    'Continue',
+    save,
+  );
+}
+
+fields.onchange = event => {
+  if (event.target === suggestions) return toggleSuggestions();
   const next = {
     enabled: enabled.checked,
     realtime: realtime.checked,
@@ -115,7 +185,8 @@ scan.onclick = () =>
     message.textContent = 'Scanning Chrome history…';
     const { count, token } = await request('preview');
     if (!count) {
-      message.textContent = 'No Google searches found.';
+      message.textContent =
+        'No matching URLs in Chrome history on this device. Search suggestions may still appear.';
       return;
     }
     message.textContent = 'Found ' + searchCount(count) + '.';
@@ -139,7 +210,12 @@ scan.onclick = () =>
   });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && (changes.stats || changes.problem)) statistics();
+  if (area !== 'local') return;
+  if (changes.stats || changes.problem) statistics();
+  if (changes.settings?.newValue) {
+    settings = changes.settings.newValue;
+    render();
+  }
 });
 run(async () => {
   const state = await request('state');
